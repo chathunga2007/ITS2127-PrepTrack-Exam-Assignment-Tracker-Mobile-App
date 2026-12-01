@@ -1,3 +1,4 @@
+
 import { useLoader } from "@/hooks/useLoader"
 import { register } from "@/services/auth.service"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
@@ -16,6 +17,7 @@ import {
 const RegisterScreen = () => {
   const router = useRouter()
   const { showLoader, hideLoader } = useLoader()
+
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
@@ -26,14 +28,16 @@ const RegisterScreen = () => {
   const [errorMessage, setErrorMessage] = useState("")
 
   const handleRegister = async () => {
-    if (!email.trim() || !password) {
-      setErrorMessage("Please enter both email and password")
+    if (!email.trim() || !password || !confirmPassword) {
+      setErrorMessage("Please complete all fields")
       return
     }
+
     if (password.length < 6) {
       setErrorMessage("Password must be at least 6 characters")
       return
     }
+
     if (password !== confirmPassword) {
       setErrorMessage("Passwords do not match")
       return
@@ -52,6 +56,13 @@ const RegisterScreen = () => {
     }
   }
 
+  const inputStyle = (field: "email" | "password" | "confirmPassword") =>
+    `flex-row items-center rounded-2xl px-4 py-4 border ${
+      focusedField === field
+        ? "bg-white border-indigo-500"
+        : "bg-slate-50 border-slate-200"
+    }`
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -62,104 +73,110 @@ const RegisterScreen = () => {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 justify-center px-6 py-10">
-          {/* Back button */}
+        <View className="flex-1 justify-center px-6 py-8">
+
+          {/* Back */}
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={() => router.back()}
-            className="w-10 h-10 rounded-full bg-white border border-slate-200 items-center justify-center mb-6 shadow-sm"
+            className="w-11 h-11 rounded-2xl bg-white border border-slate-200 items-center justify-center mb-7 shadow-sm"
           >
-            <MaterialIcons name="arrow-back" size={20} color="#334155" />
+            <MaterialIcons name="arrow-back" size={21} color="#334155" />
           </TouchableOpacity>
 
-          {/* Header Branding */}
-          <View className="mb-8">
-            <View className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 items-center justify-center mb-4">
-              <MaterialIcons name="person-add-alt-1" size={28} color="#4f46e5" />
+          {/* Header */}
+          <View className="items-center mb-8">
+            <View className="w-16 h-16 rounded-[22px] bg-indigo-100 items-center justify-center mb-5">
+              <MaterialIcons name="person-add-alt-1" size={32} color="#4f46e5" />
             </View>
-            <Text className="text-3xl font-black text-slate-900 tracking-tight">
+
+            <Text className="text-3xl font-black text-slate-900 tracking-tight text-center">
               Create Account
             </Text>
-            <Text className="text-sm text-slate-500 mt-1">
-              Join PrepTrack to track exams, deadlines & study checklists
+
+            <Text className="text-sm text-slate-500 mt-2 leading-6 text-center">
+              Join PrepTrack and take control of your exams, assignments and study goals.
             </Text>
           </View>
 
-          {/* Card Form */}
-          <View className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm shadow-slate-200">
+          {/* Form Card */}
+          <View className="bg-white border border-slate-200/70 rounded-[28px] p-6 shadow-lg shadow-slate-200/60">
+
+            <Text className="text-xl font-extrabold text-slate-900 text-center">
+              Get Started
+            </Text>
+
+            <Text className="text-sm text-slate-400 mt-1 mb-7 text-center">
+              Create your free PrepTrack account.
+            </Text>
+
+            {/* Error */}
             {errorMessage ? (
-              <View className="bg-rose-50 border border-rose-200 rounded-2xl p-3 mb-4 flex-row items-center gap-x-2">
-                <MaterialIcons name="error-outline" size={18} color="#e11d48" />
-                <Text className="text-rose-600 text-xs font-semibold flex-1">
+              <View className="bg-rose-50 border border-rose-200 rounded-xl p-3 mb-5 flex-row items-center">
+                <MaterialIcons name="error-outline" size={19} color="#e11d48" />
+                <Text className="text-rose-600 text-xs font-semibold ml-2 flex-1">
                   {errorMessage}
                 </Text>
               </View>
             ) : null}
 
             {/* Email */}
-            <View className="mb-4">
-              <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Email Address
+            <View className="mb-5">
+              <Text className="text-xs font-bold text-slate-700 mb-2">
+                EMAIL ADDRESS
               </Text>
-              <View
-                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
-                  focusedField === "email"
-                    ? "bg-white border-indigo-500"
-                    : "bg-slate-50 border-slate-200"
-                }`}
-              >
+
+              <View className={inputStyle("email")}>
                 <MaterialIcons
                   name="mail-outline"
-                  size={20}
-                  color={focusedField === "email" ? "#4f46e5" : "#64748b"}
+                  size={21}
+                  color={focusedField === "email" ? "#4f46e5" : "#94a3b8"}
                 />
+
                 <TextInput
                   value={email}
                   onFocus={() => setFocusedField("email")}
                   onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setEmail(val)
-                    if (errorMessage) setErrorMessage("")
+                    setErrorMessage("")
                   }}
                   placeholder="name@example.com"
                   placeholderTextColor="#94a3b8"
                   autoCapitalize="none"
+                  autoCorrect={false}
                   keyboardType="email-address"
-                  className="flex-1 ml-3 text-slate-800 text-sm font-medium"
+                  className="flex-1 ml-3 text-slate-800 text-sm"
                 />
               </View>
             </View>
 
             {/* Password */}
-            <View className="mb-4">
-              <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Password
+            <View className="mb-5">
+              <Text className="text-xs font-bold text-slate-700 mb-2">
+                PASSWORD
               </Text>
-              <View
-                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
-                  focusedField === "password"
-                    ? "bg-white border-indigo-500"
-                    : "bg-slate-50 border-slate-200"
-                }`}
-              >
+
+              <View className={inputStyle("password")}>
                 <MaterialIcons
                   name="lock-outline"
-                  size={20}
-                  color={focusedField === "password" ? "#4f46e5" : "#64748b"}
+                  size={21}
+                  color={focusedField === "password" ? "#4f46e5" : "#94a3b8"}
                 />
+
                 <TextInput
                   value={password}
                   onFocus={() => setFocusedField("password")}
                   onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setPassword(val)
-                    if (errorMessage) setErrorMessage("")
+                    setErrorMessage("")
                   }}
-                  placeholder="••••••••"
+                  placeholder="Minimum 6 characters"
                   placeholderTextColor="#94a3b8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
-                  className="flex-1 ml-3 text-slate-800 text-sm font-medium"
+                  className="flex-1 ml-3 text-slate-800 text-sm"
                 />
                 <TouchableOpacity
                   activeOpacity={0.7}
@@ -167,69 +184,105 @@ const RegisterScreen = () => {
                 >
                   <MaterialIcons
                     name={showPassword ? "visibility" : "visibility-off"}
-                    size={20}
-                    color="#64748b"
+                    size={21}
+                    color="#94a3b8"
                   />
                 </TouchableOpacity>
               </View>
             </View>
 
             {/* Confirm Password */}
-            <View className="mb-6">
-              <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Confirm Password
+            <View className="mb-7">
+              <Text className="text-xs font-bold text-slate-700 mb-2">
+                CONFIRM PASSWORD
               </Text>
-              <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
-                <MaterialIcons name="verified-user" size={20} color="#64748b" />
+
+              <View className={inputStyle("confirmPassword")}>
+                <MaterialIcons
+                  name="verified-user"
+                  size={21}
+                  color={focusedField === "confirmPassword" ? "#4f46e5" : "#94a3b8"}
+                />
+
                 <TextInput
                   value={confirmPassword}
+                  onFocus={() => setFocusedField("confirmPassword")}
+                  onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setConfirmPassword(val)
-                    if (errorMessage) setErrorMessage("")
+                    setErrorMessage("")
                   }}
-                  placeholder="••••••••"
+                  placeholder="Re-enter your password"
                   placeholderTextColor="#94a3b8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
-                  className="flex-1 ml-3 text-slate-800 text-sm font-medium"
+                  className="flex-1 ml-3 text-slate-800 text-sm"
+                  onSubmitEditing={handleRegister}
+                  returnKeyType="done"
                 />
+
                 <TouchableOpacity
                   activeOpacity={0.7}
                   onPress={() => setShowPassword(!showPassword)}
                 >
                   <MaterialIcons
                     name={showPassword ? "visibility" : "visibility-off"}
-                    size={20}
-                    color="#64748b"
+                    size={21}
+                    color="#94a3b8"
                   />
                 </TouchableOpacity>
               </View>
             </View>
 
-            {/* Submit Button */}
+            {/* Password visibility */}
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setShowPassword(!showPassword)}
+              className="flex-row items-center mb-6"
+            >
+            </TouchableOpacity>
+
+            {/* Create Account */}
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={handleRegister}
-              className="bg-indigo-600 rounded-2xl py-3.5 items-center justify-center shadow-md shadow-indigo-200"
+              className="bg-indigo-600 rounded-2xl py-4 items-center justify-center flex-row shadow-lg shadow-indigo-200"
             >
-              <Text className="text-white text-base font-bold tracking-wide">
+              <Text className="text-white text-base font-bold mr-2">
                 Create Account
+              </Text>
+              <MaterialIcons name="arrow-forward" size={20} color="white" />
+            </TouchableOpacity>
+
+            {/* Security */}
+            <View className="flex-row justify-center items-center mt-5">
+              <MaterialIcons name="shield" size={15} color="#10b981" />
+              <Text className="text-xs text-slate-400 ml-2">
+                Your information is protected
+              </Text>
+            </View>
+          </View>
+
+          {/* Footer */}
+          <View className="flex-row justify-center items-center mt-8">
+            <Text className="text-sm text-slate-500">
+              Already have an account?
+            </Text>
+
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.replace("/(auth)/login")}
+            >
+              <Text className="text-sm font-extrabold text-indigo-600 ml-1">
+                Sign In
               </Text>
             </TouchableOpacity>
           </View>
 
-          {/* Footer Link */}
-          <View className="flex-row justify-center items-center mt-8 gap-x-1">
-            <Text className="text-sm text-slate-500">
-              Already have an account?
-            </Text>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => router.back()}
-            >
-              <Text className="text-sm font-bold text-indigo-600">Sign In</Text>
-            </TouchableOpacity>
-          </View>
+          <Text className="text-center text-xs text-slate-400 mt-7">
+            © 2026 PrepTrack. All rights reserved.
+          </Text>
+
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
