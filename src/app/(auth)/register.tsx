@@ -4,13 +4,13 @@ import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useRouter } from "expo-router"
 import { useState } from "react"
 import {
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native"
 
 const RegisterScreen = () => {
@@ -20,6 +20,9 @@ const RegisterScreen = () => {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
+  const [focusedField, setFocusedField] = useState<
+    "email" | "password" | "confirmPassword" | null
+  >(null)
   const [errorMessage, setErrorMessage] = useState("")
 
   const handleRegister = async () => {
@@ -64,7 +67,7 @@ const RegisterScreen = () => {
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={() => router.back()}
-            className="w-10 h-10 rounded-full bg-white border border-slate-200 items-center justify-center mb-6 shadow-xs"
+            className="w-10 h-10 rounded-full bg-white border border-slate-200 items-center justify-center mb-6 shadow-sm"
           >
             <MaterialIcons name="arrow-back" size={20} color="#334155" />
           </TouchableOpacity>
@@ -98,10 +101,22 @@ const RegisterScreen = () => {
               <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Email Address
               </Text>
-              <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
-                <MaterialIcons name="mail-outline" size={20} color="#64748b" />
+              <View
+                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
+                  focusedField === "email"
+                    ? "bg-white border-indigo-500"
+                    : "bg-slate-50 border-slate-200"
+                }`}
+              >
+                <MaterialIcons
+                  name="mail-outline"
+                  size={20}
+                  color={focusedField === "email" ? "#4f46e5" : "#64748b"}
+                />
                 <TextInput
                   value={email}
+                  onFocus={() => setFocusedField("email")}
+                  onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setEmail(val)
                     if (errorMessage) setErrorMessage("")
@@ -120,15 +135,27 @@ const RegisterScreen = () => {
               <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Password
               </Text>
-              <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
-                <MaterialIcons name="lock-outline" size={20} color="#64748b" />
+              <View
+                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
+                  focusedField === "password"
+                    ? "bg-white border-indigo-500"
+                    : "bg-slate-50 border-slate-200"
+                }`}
+              >
+                <MaterialIcons
+                  name="lock-outline"
+                  size={20}
+                  color={focusedField === "password" ? "#4f46e5" : "#64748b"}
+                />
                 <TextInput
                   value={password}
+                  onFocus={() => setFocusedField("password")}
+                  onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setPassword(val)
                     if (errorMessage) setErrorMessage("")
                   }}
-                  placeholder="Min. 6 characters"
+                  placeholder="••••••••"
                   placeholderTextColor="#94a3b8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
@@ -160,7 +187,7 @@ const RegisterScreen = () => {
                     setConfirmPassword(val)
                     if (errorMessage) setErrorMessage("")
                   }}
-                  placeholder="Re-enter password"
+                  placeholder="••••••••"
                   placeholderTextColor="#94a3b8"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"

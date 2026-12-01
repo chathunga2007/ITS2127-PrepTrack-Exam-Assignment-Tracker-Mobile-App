@@ -21,6 +21,7 @@ const LoginScreen = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
+  const [focusedField, setFocusedField] = useState<"email" | "password" | null>(null)
   const [errorMessage, setErrorMessage] = useState("")
 
   const handleLogin = async () => {
@@ -83,10 +84,22 @@ const LoginScreen = () => {
               <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Email Address
               </Text>
-              <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
-                <MaterialIcons name="mail-outline" size={20} color="#64748b" />
+              <View
+                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
+                  focusedField === "email"
+                    ? "bg-white border-indigo-500"
+                    : "bg-slate-50 border-slate-200"
+                }`}
+              >
+                <MaterialIcons
+                  name="mail-outline"
+                  size={20}
+                  color={focusedField === "email" ? "#4f46e5" : "#64748b"}
+                />
                 <TextInput
                   value={email}
+                  onFocus={() => setFocusedField("email")}
+                  onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setEmail(val)
                     if (errorMessage) setErrorMessage("")
@@ -105,10 +118,22 @@ const LoginScreen = () => {
               <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Password
               </Text>
-              <View className="flex-row items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3">
-                <MaterialIcons name="lock-outline" size={20} color="#64748b" />
+              <View
+                className={`flex-row items-center rounded-2xl px-4 py-3.5 border ${
+                  focusedField === "password"
+                    ? "bg-white border-indigo-500"
+                    : "bg-slate-50 border-slate-200"
+                }`}
+              >
+                <MaterialIcons
+                  name="lock-outline"
+                  size={20}
+                  color={focusedField === "password" ? "#4f46e5" : "#64748b"}
+                />
                 <TextInput
                   value={password}
+                  onFocus={() => setFocusedField("password")}
+                  onBlur={() => setFocusedField(null)}
                   onChangeText={(val) => {
                     setPassword(val)
                     if (errorMessage) setErrorMessage("")
