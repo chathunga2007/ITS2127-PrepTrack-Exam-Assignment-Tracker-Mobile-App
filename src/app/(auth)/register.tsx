@@ -193,6 +193,16 @@ const RegisterScreen = () => {
                   autoCapitalize="none"
                   className="flex-1 ml-3 text-slate-800 text-sm font-medium"
                 />
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() => setShowPassword(!showPassword)}
+                >
+                  <MaterialIcons
+                    name={showPassword ? "visibility" : "visibility-off"}
+                    size={20}
+                    color="#64748b"
+                  />
+                </TouchableOpacity>
               </View>
             </View>
 
