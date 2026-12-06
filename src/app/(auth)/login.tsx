@@ -233,7 +233,7 @@ const LoginScreen = () => {
               </Text>
             </TouchableOpacity>
 
-            {/* Button */}
+            {/* Sign In Button */}
             <TouchableOpacity
               activeOpacity={0.85}
               onPress={handleLogin}
