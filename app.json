@@ -58,7 +58,11 @@
         "asyncRoutes": {
           "web": true
         }
+      },
+      "eas": {
+        "projectId": "4958d475-d24f-46ab-b733-054ad4ee346a"
       }
-    }
+    },
+    "owner": "chathunga2007"
   }
 }
