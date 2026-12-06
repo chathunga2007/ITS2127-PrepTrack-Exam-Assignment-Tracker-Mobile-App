@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "PrepTrack-Exam-Assignment-Countdown-and-Checklist-Mobile-App",
+    "name": "PrepTrack",
     "slug": "PrepTrack-Exam-Assignment-Countdown-and-Checklist-Mobile-App",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "preptrackexamassignmentcountdownandchecklistmobileapp",
+    "scheme": "preptrack",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.chathunga.preptrack"
     },
     "web": {
       "output": "server",
@@ -38,6 +39,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f7e35f5a-c994-481f-b7f1-d96c68234067"
+      }
     }
   }
 }
