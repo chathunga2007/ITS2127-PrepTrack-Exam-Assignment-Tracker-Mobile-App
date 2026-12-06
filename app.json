@@ -34,7 +34,22 @@
           "imageWidth": 76
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PrepTrack uses your photo library so you can set a profile picture.",
+          "cameraPermission": "PrepTrack uses your camera so you can take a profile photo.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.98682672808-preptrack"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
