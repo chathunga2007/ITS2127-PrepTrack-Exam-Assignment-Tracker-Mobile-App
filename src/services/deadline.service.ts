@@ -1,19 +1,24 @@
 import { auth, db } from "@/services/firebase"
 import {
-    ChecklistItem,
-    CreateDeadlineInput,
-    DeadlineItem,
-    UpdateDeadlineInput,
+  ChecklistItem,
+  CreateDeadlineInput,
+  DeadlineItem,
+  DeadlinePriority,
+  UpdateDeadlineInput,
 } from "@/types/deadline"
 import {
-    addDoc,
-    collection,
-    deleteDoc,
-    doc,
-    getDocs,
-    query,
-    updateDoc,
-    where,
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  DocumentData,
+  getDocs,
+  onSnapshot,
+  query,
+  QueryDocumentSnapshot,
+  updateDoc,
+  where,
+  writeBatch,
 } from "firebase/firestore"
 
 const DEADLINES_COLLECTION = "deadlines"
@@ -26,6 +31,38 @@ const getCurrentUserId = (): string => {
   return uid
 }
 
+const normalizePriority = (value: unknown): DeadlinePriority => {
+  if (value === "high" || value === "medium" || value === "low") {
+    return value
+  }
+  return "medium"
+}
+
+const mapSnapshotDoc = (
+  docSnap: QueryDocumentSnapshot<DocumentData>
+): DeadlineItem => {
+  const data = docSnap.data()
+  return {
+    id: docSnap.id,
+    userId: data.userId,
+    title: data.title ?? "",
+    subject: data.subject ?? "",
+    type: data.type === "exam" ? "exam" : "assignment",
+    priority: normalizePriority(data.priority),
+    notes: typeof data.notes === "string" ? data.notes : undefined,
+    dueDate: data.dueDate ?? new Date().toISOString(),
+    isCompleted: Boolean(data.isCompleted),
+    checklist: Array.isArray(data.checklist) ? data.checklist : [],
+    createdAt: data.createdAt ?? new Date().toISOString(),
+  }
+}
+
+const sortDeadlinesByDueDate = (items: DeadlineItem[]): DeadlineItem[] => {
+  return [...items].sort(
+    (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
+  )
+}
+
 export const getUserDeadlines = async (): Promise<DeadlineItem[]> => {
   const userId = getCurrentUserId()
   const q = query(
@@ -33,25 +70,27 @@ export const getUserDeadlines = async (): Promise<DeadlineItem[]> => {
     where("userId", "==", userId)
   )
   const snapshot = await getDocs(q)
+  return sortDeadlinesByDueDate(snapshot.docs.map(mapSnapshotDoc))
+}
 
-  const items: DeadlineItem[] = snapshot.docs.map((docSnap) => {
-    const data = docSnap.data()
-    return {
-      id: docSnap.id,
-      userId: data.userId,
-      title: data.title ?? "",
-      subject: data.subject ?? "",
-      type: data.type === "exam" ? "exam" : "assignment",
-      dueDate: data.dueDate ?? new Date().toISOString(),
-      isCompleted: Boolean(data.isCompleted),
-      checklist: Array.isArray(data.checklist) ? data.checklist : [],
-      createdAt: data.createdAt ?? new Date().toISOString(),
+export const subscribeToUserDeadlines = (
+  userId: string,
+  onData: (items: DeadlineItem[]) => void,
+  onError?: (err: Error) => void
+): (() => void) => {
+  const q = query(
+    collection(db, DEADLINES_COLLECTION),
+    where("userId", "==", userId)
+  )
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      onData(sortDeadlinesByDueDate(snapshot.docs.map(mapSnapshotDoc)))
+    },
+    (error) => {
+      if (onError) onError(error)
     }
-  })
-
-  // Sort by nearest due date first
-  return items.sort(
-    (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
   )
 }
 
@@ -66,6 +105,8 @@ export const createDeadline = async (
     title: input.title.trim(),
     subject: input.subject.trim(),
     type: input.type,
+    priority: normalizePriority(input.priority),
+    notes: input.notes?.trim() || "",
     dueDate: input.dueDate,
     isCompleted: input.isCompleted ?? false,
     checklist: input.checklist ?? [],
@@ -86,7 +127,17 @@ export const updateDeadline = async (
 ): Promise<void> => {
   getCurrentUserId()
   const docRef = doc(db, DEADLINES_COLLECTION, id)
-  await updateDoc(docRef, updates)
+  const cleanUpdates: Record<string, unknown> = { ...updates }
+  if (typeof cleanUpdates.title === "string") {
+    cleanUpdates.title = cleanUpdates.title.trim()
+  }
+  if (typeof cleanUpdates.subject === "string") {
+    cleanUpdates.subject = cleanUpdates.subject.trim()
+  }
+  if (typeof cleanUpdates.notes === "string") {
+    cleanUpdates.notes = cleanUpdates.notes.trim()
+  }
+  await updateDoc(docRef, cleanUpdates)
 }
 
 export const toggleDeadlineCompleted = async (
@@ -107,4 +158,16 @@ export const deleteDeadline = async (id: string): Promise<void> => {
   getCurrentUserId()
   const docRef = doc(db, DEADLINES_COLLECTION, id)
   await deleteDoc(docRef)
+}
+
+export const clearCompletedDeadlines = async (
+  ids: string[]
+): Promise<void> => {
+  if (ids.length === 0) return
+  getCurrentUserId()
+  const batch = writeBatch(db)
+  ids.forEach((id) => {
+    batch.delete(doc(db, DEADLINES_COLLECTION, id))
+  })
+  await batch.commit()
 }
