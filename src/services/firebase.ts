@@ -1,16 +1,16 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { getApp, getApps, initializeApp } from "firebase/app"
 import {
-    Auth,
-    getAuth,
-    // @ts-ignore: getReactNativePersistence is provided in Firebase RN runtime
-    getReactNativePersistence,
-    initializeAuth,
+  Auth,
+  getAuth,
+  // @ts-ignore: getReactNativePersistence is provided in Firebase RN runtime
+  getReactNativePersistence,
+  initializeAuth,
 } from "firebase/auth"
 import {
-    Firestore,
-    getFirestore,
-    initializeFirestore,
+  Firestore,
+  getFirestore,
+  initializeFirestore,
 } from "firebase/firestore"
 import { Platform } from "react-native"
 
