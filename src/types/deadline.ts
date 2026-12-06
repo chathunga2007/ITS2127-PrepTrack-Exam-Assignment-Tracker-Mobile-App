@@ -1,5 +1,7 @@
 export type DeadlineType = "exam" | "assignment"
 
+export type DeadlinePriority = "high" | "medium" | "low"
+
 export interface ChecklistItem {
   id: string
   title: string
@@ -12,6 +14,8 @@ export interface DeadlineItem {
   title: string
   subject: string
   type: DeadlineType
+  priority: DeadlinePriority
+  notes?: string
   dueDate: string
   isCompleted: boolean
   checklist: ChecklistItem[]
