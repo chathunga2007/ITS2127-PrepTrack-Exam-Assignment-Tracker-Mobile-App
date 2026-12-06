@@ -1,12 +1,13 @@
-
 import { useLoader } from "@/hooks/useLoader"
-import { login } from "@/services/auth.service"
+import { login, sendForgotPasswordEmail } from "@/services/auth.service"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useRouter } from "expo-router"
 import { useState } from "react"
 import {
+  Alert,
   Image,
   KeyboardAvoidingView,
+  Modal,
   Platform,
   ScrollView,
   Text,
@@ -29,6 +30,11 @@ const LoginScreen = () => {
   >(null)
   const [errorMessage, setErrorMessage] = useState("")
 
+  // Forgot Password Modal State
+  const [resetModalVisible, setResetModalVisible] = useState(false)
+  const [resetEmail, setResetEmail] = useState("")
+  const [resetError, setResetError] = useState("")
+
   const handleLogin = async () => {
     if (!email.trim() || !password) {
       setErrorMessage("Please enter both email and password")
@@ -40,10 +46,39 @@ const LoginScreen = () => {
       showLoader()
       await login(email.trim(), password)
       await refreshTokens()
-      router.replace("/(dashboard)/home")
+      router.replace("/(dashboard)/home" as any)
     } catch (err: any) {
       console.error(err)
       setErrorMessage(err?.message || "Invalid email or password")
+    } finally {
+      hideLoader()
+    }
+  }
+
+  const handleOpenResetModal = () => {
+    setResetEmail(email.trim())
+    setResetError("")
+    setResetModalVisible(true)
+  }
+
+  const handleSendResetLink = async () => {
+    if (!resetEmail.trim()) {
+      setResetError("Please enter your email address")
+      return
+    }
+
+    try {
+      setResetError("")
+      showLoader()
+      await sendForgotPasswordEmail(resetEmail.trim())
+      setResetModalVisible(false)
+      Alert.alert(
+        "Reset Link Sent",
+        "Check your email inbox (and Spam folder) for the password reset link."
+      )
+    } catch (err: any) {
+      console.error(err)
+      setResetError(err?.message || "Could not send password reset email")
     } finally {
       hideLoader()
     }
@@ -67,7 +102,6 @@ const LoginScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-1 justify-center px-6 py-10">
-
           {/* Brand */}
           <View className="items-center mb-10">
             <View className="w-24 h-24 rounded-[28px] bg-white border border-slate-200/80 items-center justify-center mb-6 shadow-xl shadow-indigo-200/60 overflow-hidden">
@@ -96,7 +130,6 @@ const LoginScreen = () => {
 
           {/* Login Card */}
           <View className="bg-white border border-slate-200/70 rounded-[28px] p-6 shadow-lg shadow-slate-200/60">
-
             <Text className="text-xl font-extrabold text-slate-900 text-center">
               Sign In
             </Text>
@@ -147,7 +180,7 @@ const LoginScreen = () => {
             </View>
 
             {/* Password */}
-            <View className="mb-7">
+            <View className="mb-2">
               <Text className="text-xs font-bold text-slate-700 mb-2">
                 PASSWORD
               </Text>
@@ -189,6 +222,17 @@ const LoginScreen = () => {
               </View>
             </View>
 
+            {/* Forgot Password */}
+            <TouchableOpacity
+              activeOpacity={0.75}
+              onPress={handleOpenResetModal}
+              className="self-end mb-6 mt-1"
+            >
+              <Text className="text-xs font-bold text-indigo-600">
+                Forgot Password?
+              </Text>
+            </TouchableOpacity>
+
             {/* Button */}
             <TouchableOpacity
               activeOpacity={0.85}
@@ -218,7 +262,7 @@ const LoginScreen = () => {
 
             <TouchableOpacity
               activeOpacity={0.7}
-              onPress={() => router.push("/(auth)/register")}
+              onPress={() => router.push("/(auth)/register" as any)}
             >
               <Text className="text-sm font-extrabold text-indigo-600 ml-1">
                 Create Account
@@ -229,9 +273,71 @@ const LoginScreen = () => {
           <Text className="text-center text-xs text-slate-400 mt-8">
             © 2026 PrepTrack. All rights reserved.
           </Text>
-
         </View>
       </ScrollView>
+
+      {/* Forgot Password Modal */}
+      <Modal
+        visible={resetModalVisible}
+        animationType="fade"
+        transparent
+        onRequestClose={() => setResetModalVisible(false)}
+      >
+        <View className="flex-1 justify-center bg-black/45 px-6">
+          <View className="bg-white rounded-[28px] p-6">
+            <Text className="text-lg font-black text-slate-900">
+              Forgot Password
+            </Text>
+            <Text className="text-xs text-slate-500 mt-1 mb-4 leading-5">
+              Enter your registered email address and we will send you a password
+              reset link.
+            </Text>
+
+            {resetError ? (
+              <View className="bg-rose-50 border border-rose-200 rounded-xl p-3 mb-4 flex-row items-center">
+                <MaterialIcons name="error-outline" size={18} color="#e11d48" />
+                <Text className="text-rose-600 text-xs font-semibold ml-2 flex-1">
+                  {resetError}
+                </Text>
+              </View>
+            ) : null}
+
+            <TextInput
+              value={resetEmail}
+              onChangeText={(val) => {
+                setResetEmail(val)
+                setResetError("")
+              }}
+              placeholder="name@example.com"
+              placeholderTextColor="#94a3b8"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 mb-5"
+            />
+
+            <View className="flex-row gap-x-3">
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setResetModalVisible(false)}
+                className="flex-1 py-3.5 rounded-2xl border border-slate-200 items-center"
+              >
+                <Text className="text-xs font-bold text-slate-600">Cancel</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={handleSendResetLink}
+                className="flex-1 py-3.5 rounded-2xl bg-indigo-600 items-center"
+              >
+                <Text className="text-xs font-bold text-white">
+                  Send Reset Link
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </KeyboardAvoidingView>
   )
 }
