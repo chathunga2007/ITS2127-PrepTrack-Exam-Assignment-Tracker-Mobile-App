@@ -1,6 +1,8 @@
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   sendPasswordResetEmail,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth"
@@ -34,6 +36,18 @@ export const login = async (
   password: string
 ): Promise<AuthSessionResult> => {
   const userCred = await signInWithEmailAndPassword(auth, email, password)
+  const tokens = await saveTokensFromUser(userCred.user, false)
+  return {
+    user: userCred.user,
+    tokens,
+  }
+}
+
+export const loginWithGoogleIdToken = async (
+  idToken: string
+): Promise<AuthSessionResult> => {
+  const credential = GoogleAuthProvider.credential(idToken)
+  const userCred = await signInWithCredential(auth, credential)
   const tokens = await saveTokensFromUser(userCred.user, false)
   return {
     user: userCred.user,
