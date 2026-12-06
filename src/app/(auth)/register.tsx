@@ -1,4 +1,3 @@
-
 import { useLoader } from "@/hooks/useLoader"
 import { register } from "@/services/auth.service"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
@@ -47,7 +46,7 @@ const RegisterScreen = () => {
       setErrorMessage("")
       showLoader()
       await register(email.trim(), password)
-      router.replace("/(auth)/login")
+      router.replace("/(auth)/login" as any)
     } catch (err: any) {
       console.error(err)
       setErrorMessage(err?.message || "Failed to create account")
@@ -74,7 +73,6 @@ const RegisterScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-1 justify-center px-6 py-8">
-
           {/* Back */}
           <TouchableOpacity
             activeOpacity={0.7}
@@ -101,7 +99,6 @@ const RegisterScreen = () => {
 
           {/* Form Card */}
           <View className="bg-white border border-slate-200/70 rounded-[28px] p-6 shadow-lg shadow-slate-200/60">
-
             <Text className="text-xl font-extrabold text-slate-900 text-center">
               Get Started
             </Text>
@@ -201,7 +198,9 @@ const RegisterScreen = () => {
                 <MaterialIcons
                   name="verified-user"
                   size={21}
-                  color={focusedField === "confirmPassword" ? "#4f46e5" : "#94a3b8"}
+                  color={
+                    focusedField === "confirmPassword" ? "#4f46e5" : "#94a3b8"
+                  }
                 />
 
                 <TextInput
@@ -234,14 +233,6 @@ const RegisterScreen = () => {
               </View>
             </View>
 
-            {/* Password visibility */}
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => setShowPassword(!showPassword)}
-              className="flex-row items-center mb-6"
-            >
-            </TouchableOpacity>
-
             {/* Create Account */}
             <TouchableOpacity
               activeOpacity={0.85}
@@ -271,7 +262,7 @@ const RegisterScreen = () => {
 
             <TouchableOpacity
               activeOpacity={0.7}
-              onPress={() => router.replace("/(auth)/login")}
+              onPress={() => router.replace("/(auth)/login" as any)}
             >
               <Text className="text-sm font-extrabold text-indigo-600 ml-1">
                 Sign In
@@ -282,7 +273,6 @@ const RegisterScreen = () => {
           <Text className="text-center text-xs text-slate-400 mt-7">
             © 2026 PrepTrack. All rights reserved.
           </Text>
-
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
