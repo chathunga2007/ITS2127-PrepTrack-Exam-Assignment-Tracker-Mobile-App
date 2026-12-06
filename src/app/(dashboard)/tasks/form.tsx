@@ -1,8 +1,8 @@
 import { useLoader } from "@/hooks/useLoader"
 import {
-    createDeadline,
-    getUserDeadlines,
-    updateDeadline,
+  createDeadline,
+  getUserDeadlines,
+  updateDeadline,
 } from "@/services/deadline.service"
 import { scheduleDeadlineReminder } from "@/services/notification.service"
 import { ChecklistItem, DeadlineType } from "@/types/deadline"
@@ -10,14 +10,14 @@ import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useLocalSearchParams, useRouter } from "expo-router"
 import { useEffect, useState } from "react"
 import {
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native"
 
 const toDateInputValue = (daysFromNow: number) => {
@@ -40,7 +40,6 @@ const TaskFormScreen = () => {
   const [newStep, setNewStep] = useState("")
   const [formError, setFormError] = useState("")
 
-  // Load existing item if editing
   useEffect(() => {
     if (!id) return
 
@@ -116,7 +115,6 @@ const TaskFormScreen = () => {
     try {
       setFormError("")
       showLoader()
-
       const dueIso = parsedDate.toISOString()
 
       if (isEditing && id) {
@@ -153,7 +151,11 @@ const TaskFormScreen = () => {
         await scheduleDeadlineReminder(created, 1)
       }
 
-      router.replace("/(dashboard)/tasks" as any)
+      if (router.canGoBack()) {
+        router.back()
+      } else {
+        router.navigate("./" as any)
+      }
     } catch (err: any) {
       setFormError(err?.message || "Failed to save deadline")
     } finally {
@@ -166,7 +168,6 @@ const TaskFormScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       className="flex-1 bg-slate-50"
     >
-      {/* Top Bar */}
       <View className="px-6 pt-6 pb-4 bg-white border-b border-slate-200/80 flex-row items-center justify-between">
         <TouchableOpacity
           activeOpacity={0.75}
@@ -196,7 +197,6 @@ const TaskFormScreen = () => {
           </View>
         ) : null}
 
-        {/* Category Selector */}
         <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
           Category
         </Text>
@@ -226,7 +226,6 @@ const TaskFormScreen = () => {
           })}
         </View>
 
-        {/* Title */}
         <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
           Title
         </Text>
@@ -238,7 +237,6 @@ const TaskFormScreen = () => {
           className="bg-white border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-900 mb-4"
         />
 
-        {/* Subject / Module */}
         <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
           Module / Subject
         </Text>
@@ -250,7 +248,6 @@ const TaskFormScreen = () => {
           className="bg-white border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-900 mb-4"
         />
 
-        {/* Date & Time */}
         <View className="flex-row gap-x-3 mb-2.5">
           <View className="flex-1">
             <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
@@ -279,7 +276,6 @@ const TaskFormScreen = () => {
           </View>
         </View>
 
-        {/* Quick Date Presets */}
         <View className="flex-row gap-x-2 mb-5">
           {[
             { label: "Tomorrow", days: 1 },
@@ -310,7 +306,6 @@ const TaskFormScreen = () => {
           })}
         </View>
 
-        {/* Initial Study Checklist Steps */}
         <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
           Study Checklist (Optional)
         </Text>
@@ -321,7 +316,7 @@ const TaskFormScreen = () => {
               className="flex-row items-center justify-between py-2 border-b border-slate-100"
             >
               <Text className="text-xs text-slate-700 flex-1 pr-2">
-                • {step.title}
+                - {step.title}
               </Text>
               <TouchableOpacity
                 onPress={() => handleRemoveChecklistStep(step.id)}
@@ -349,7 +344,6 @@ const TaskFormScreen = () => {
           </View>
         </View>
 
-        {/* Save Button */}
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={handleSave}
