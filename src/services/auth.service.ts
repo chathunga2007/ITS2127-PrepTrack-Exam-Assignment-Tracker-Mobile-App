@@ -1,14 +1,15 @@
 import {
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut,
 } from "firebase/auth"
 import { auth } from "./firebase"
 import {
-    AuthTokens,
-    clearStoredTokens,
-    refreshUserJwtToken,
-    saveTokensFromUser,
+  AuthTokens,
+  clearStoredTokens,
+  refreshUserJwtToken,
+  saveTokensFromUser,
 } from "./token.service"
 
 export interface AuthSessionResult {
@@ -38,6 +39,14 @@ export const login = async (
     user: userCred.user,
     tokens,
   }
+}
+
+export const sendForgotPasswordEmail = async (email: string): Promise<void> => {
+  const cleanEmail = email.trim()
+  if (!cleanEmail) {
+    throw new Error("Please enter your email address")
+  }
+  await sendPasswordResetEmail(auth, cleanEmail)
 }
 
 export const refreshSessionToken = async (): Promise<AuthTokens> => {
