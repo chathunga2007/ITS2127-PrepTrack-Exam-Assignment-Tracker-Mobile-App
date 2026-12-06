@@ -1,19 +1,33 @@
+import { useTheme } from "@/context/ThemeContext"
+import { useAuth } from "@/hooks/userAuth"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
-import { Tabs } from "expo-router"
+import { Redirect, Tabs } from "expo-router"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 const DashboardLayout = () => {
+  const { user, initializing } = useAuth()
+  const { isDark } = useTheme()
+  const insets = useSafeAreaInsets()
+
+  if (!initializing && !user) {
+    return <Redirect href="/(auth)/login" />
+  }
+
+  const bottomPadding = Math.max(insets.bottom, 10)
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#4f46e5",
-        tabBarInactiveTintColor: "#94a3b8",
+        tabBarActiveTintColor: isDark ? "#818cf8" : "#4f46e5",
+        tabBarInactiveTintColor: isDark ? "#64748b" : "#94a3b8",
         tabBarStyle: {
-          backgroundColor: "#ffffff",
-          borderTopColor: "#e2e8f0",
-          height: 64,
-          paddingBottom: 8,
-          paddingTop: 6,
+          backgroundColor: isDark ? "#0f172a" : "#ffffff",
+          borderTopColor: isDark ? "#1e293b" : "#e2e8f0",
+          borderTopWidth: 1,
+          height: 58 + bottomPadding,
+          paddingBottom: bottomPadding,
+          paddingTop: 8,
         },
         tabBarLabelStyle: {
           fontSize: 11,
@@ -31,11 +45,11 @@ const DashboardLayout = () => {
         }}
       />
       <Tabs.Screen
-        name="tasks/index"
+        name="deadlines"
         options={{
-          title: "Tasks",
+          title: "Deadlines",
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="assignment" size={size} color={color} />
+            <MaterialIcons name="event-note" size={size} color={color} />
           ),
         }}
       />
@@ -46,20 +60,6 @@ const DashboardLayout = () => {
           tabBarIcon: ({ color, size }) => (
             <MaterialIcons name="person" size={size} color={color} />
           ),
-        }}
-      />
-
-      {/* Sub-screens hidden from bottom tab bar */}
-      <Tabs.Screen
-        name="tasks/form"
-        options={{
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="tasks/_layout"
-        options={{
-          href: null,
         }}
       />
     </Tabs>
