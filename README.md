@@ -24,12 +24,14 @@ PrepTrack helps university and college students stay on top of upcoming exams an
 ## Key Features
 
 ### Authentication & Security
+
 - Email and password registration and login with form validation
 - Forgot password flow with email reset link delivery
 - Native Google Sign-In support for Android builds (`@react-native-google-signin/google-signin`)
 - Auth-guarded routes and user-scoped Cloud Firestore security rules (`firestore.rules`)
 
 ### Home Dashboard
+
 - Time-of-day greeting (`Good Morning / Afternoon / Evening / Night`)
 - Status alert banner for overdue and upcoming deadlines (within 48 hours)
 - Live segmented countdown (`DAYS / HRS / MIN / SEC`) for the nearest deadline
@@ -37,12 +39,14 @@ PrepTrack helps university and college students stay on top of upcoming exams an
 - In-app notifications drawer listing active alerts and recent reminders
 
 ### Deadlines & Study Checklists
+
 - Full Create, Read, Update, and Delete (CRUD) synced in real time via Firestore `onSnapshot`
 - Virtualized `FlatList` rendering with search and filter tabs (`All`, `Exams`, `Assignments`, `Urgent`, `Completed`)
 - Priority levels (`High`, `Medium`, `Low`), optional notes/venue, and interactive calendar date picker
 - Expandable study checklists per deadline with completion progress bars
 
 ### Profile & Personalization
+
 - Profile photo upload from Gallery or Camera (`expo-image-picker`)
 - Editable display name and completion rate statistics
 - Appearance selector (`Auto`, `Light`, `Dark`) synced with system theme
@@ -52,15 +56,15 @@ PrepTrack helps university and college students stay on top of upcoming exams an
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Mobile Framework | React Native, Expo SDK 58, Expo Router (Stack & Tabs) |
-| Language | TypeScript |
-| Styling & Icons | NativeWind (Tailwind CSS), Material Icons |
-| Authentication | Firebase Auth (Email/Password & Google Sign-In) |
-| Database | Cloud Firestore (real-time user-scoped collections) |
-| Device APIs | `expo-notifications`, `expo-image-picker`, `AsyncStorage` |
-| Build & Packaging | EAS Build (`com.chathunga.preptrack`, Android `.apk`) |
+| Layer             | Technology                                                |
+| ----------------- | --------------------------------------------------------- |
+| Mobile Framework  | React Native, Expo SDK 58, Expo Router (Stack & Tabs)     |
+| Language          | TypeScript                                                |
+| Styling & Icons   | NativeWind (Tailwind CSS), Material Icons                 |
+| Authentication    | Firebase Auth (Email/Password & Google Sign-In)           |
+| Database          | Cloud Firestore (real-time user-scoped collections)       |
+| Device APIs       | `expo-notifications`, `expo-image-picker`, `AsyncStorage` |
+| Build & Packaging | EAS Build (`com.chathunga.preptrack`, Android `.apk`)     |
 
 ---
 
@@ -110,6 +114,7 @@ PrepTrack helps university and college students stay on top of upcoming exams an
 ## Getting Started
 
 ### 1. Install Dependencies
+
 ```bash
 git clone https://github.com/chathunga2007/ITS2127-PrepTrack-Exam-Assignment-Tracker-Mobile-App.git
 cd ITS2127-PrepTrack-Exam-Assignment-Tracker-Mobile-App
@@ -117,18 +122,22 @@ npm install
 ```
 
 ### 2. Configure Environment Variables
+
 Create a `.env` file based on `.env.example`:
+
 ```env
 EXPO_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key_here
 EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=your_google_web_client_id_here.apps.googleusercontent.com
 ```
 
 ### 3. Firebase Setup
+
 1. In the Firebase Console, enable **Email/Password** and **Google** under **Authentication → Sign-in method**.
 2. Create a **Cloud Firestore** database and publish the rules from `firestore.rules`.
 3. For Google Sign-In in Android APK builds, add the Android app (`com.chathunga.preptrack`) and your EAS SHA-1 fingerprint (`npx eas-cli@latest credentials`) under **Project Settings → Your Apps**.
 
 ### 4. Run Locally
+
 ```bash
 npx expo start
 ```
@@ -139,9 +148,36 @@ npx expo start
 
 1. Add `EXPO_PUBLIC_FIREBASE_API_KEY` and `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` to your EAS project environment variables.
 2. Run the preview build:
+
 ```bash
 npx eas-cli@latest build --platform android --profile preview
 ```
+
+---
+
+## Project & Author Details
+
+| Field                 | Details                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Application Name**  | PrepTrack — Exam & Assignment Countdown and Study Checklist Mobile App                                                                        |
+| **Module / Course**   | ITS 2127 — Advanced Mobile Developer (Semester 03 Final Coursework)                                                                           |
+| **Institute**         | Institute of Software Engineering (IJSE)                                                                                                      |
+| **Android Package**   | `com.chathunga.preptrack`                                                                                                                     |
+| **EAS Project ID**    | `f7e35f5a-c994-481f-b7f1-d96c68234067`                                                                                                        |
+| **Release Version**   | `v1.0.0` (Android APK)                                                                                                                        |
+| **Developer**         | Chathunga Bimsara (`@chathunga2007`)                                                                                                          |
+| **GitHub Repository** | [ITS2127-PrepTrack-Exam-Assignment-Tracker-Mobile-App](https://github.com/chathunga2007/ITS2127-PrepTrack-Exam-Assignment-Tracker-Mobile-App) |
+
+---
+
+## Author
+
+**Chathunga Bimsara**
+
+- **Student ID:** `252762010`
+- **Batch / Semester:** HDSE — Semester 03
+- **GitHub:** [@chathunga2007](https://github.com/chathunga2007)
+- **Email:** [wggachathungabimsara2007@gmail.com](mailto:wggachathungabimsara2007@gmail.com)
 
 ---
 
