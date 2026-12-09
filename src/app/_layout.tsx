@@ -1,3 +1,4 @@
+import UpdatePromptModal from "@/components/UpdatePromptModal"
 import { AuthProvider } from "@/context/AuthContext"
 import { LoaderProvider } from "@/context/LoaderContext"
 import { ThemeProvider, useTheme } from "@/context/ThemeContext"
@@ -22,6 +23,7 @@ const AppShell = () => {
           <Stack.Screen name="(auth)" />
           <Stack.Screen name="(dashboard)" />
         </Stack>
+        <UpdatePromptModal />
       </SafeAreaView>
     </>
   )
