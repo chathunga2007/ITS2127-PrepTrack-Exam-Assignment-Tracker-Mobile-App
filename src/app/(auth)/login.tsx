@@ -337,14 +337,6 @@ const LoginScreen = () => {
                 Continue with Google
               </Text>
             </TouchableOpacity>
-
-            {/* Security Note */}
-            <View className="flex-row justify-center items-center mt-5">
-              <MaterialIcons name="verified-user" size={14} color="#10b981" />
-              <Text className="text-[11px] text-slate-400 dark:text-slate-500 ml-1.5">
-                Secured with Firebase Authentication
-              </Text>
-            </View>
           </View>
 
           {/* Footer */}
