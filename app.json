@@ -63,6 +63,14 @@
         "projectId": "4958d475-d24f-46ab-b733-054ad4ee346a"
       }
     },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4958d475-d24f-46ab-b733-054ad4ee346a",
+      "checkOnLaunch": "ALWAYS",
+      "fallbackToCacheTimeout": 3000
+    },
     "owner": "chathunga2007"
   }
 }
