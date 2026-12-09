@@ -125,9 +125,10 @@ const LoginScreen = () => {
   }
 
   const inputStyle = (field: "email" | "password") =>
-    `flex-row items-center rounded-2xl px-4 py-3.5 border ${focusedField === field
-      ? "bg-white dark:bg-slate-800 border-indigo-500"
-      : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700"
+    `flex-row items-center rounded-2xl px-4 py-3.5 border ${
+      focusedField === field
+        ? "bg-white dark:bg-slate-800 border-indigo-500"
+        : "bg-slate-50/90 dark:bg-slate-800/70 border-slate-200/90 dark:border-slate-700"
     }`
 
   const placeholderColor = isDark ? "#64748b" : "#94a3b8"
@@ -135,53 +136,53 @@ const LoginScreen = () => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
-      className="flex-1 bg-slate-50 dark:bg-slate-950"
+      className="flex-1 bg-[#F4F5FA] dark:bg-[#070B19]"
     >
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 justify-center px-6 py-10">
-          {/* Brand Header */}
-          <View className="items-center mb-8">
-            <View className="w-24 h-24 rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 items-center justify-center mb-5 shadow-sm">
-              <Image
-                source={require("../../../assets/app-logo.png")}
-                className="w-16 h-16"
-                resizeMode="contain"
-              />
-            </View>
+        {/* Layered Hero Header */}
+        <View className="bg-indigo-600 dark:bg-indigo-950 pt-12 pb-20 px-6 rounded-b-[40px] overflow-hidden items-center relative">
+          <View className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-white/10" />
+          <View className="absolute -bottom-12 -left-8 w-36 h-36 rounded-full bg-violet-400/20" />
 
-            <Text className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
-              Welcome Back
-            </Text>
-
-            <Text className="text-sm text-slate-500 dark:text-slate-400 mt-2 text-center leading-5 max-w-[280px]">
-              Sign in to track your exams, assignments, and study checklists.
-            </Text>
-
-            <View className="flex-row items-center mt-4 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-100 dark:border-indigo-900 px-4 py-1.5 rounded-full">
-              <MaterialIcons
-                name="auto-awesome"
-                size={14}
-                color={isDark ? "#818cf8" : "#4f46e5"}
-              />
-              <Text className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 ml-1.5 tracking-wider">
-                YOUR SMART STUDY COMPANION
-              </Text>
-            </View>
+          <View className="w-20 h-20 rounded-[26px] bg-white dark:bg-slate-900 border-4 border-white/25 items-center justify-center mb-4 shadow-md">
+            <Image
+              source={require("../../../assets/app-logo.png")}
+              className="w-14 h-14"
+              resizeMode="contain"
+            />
           </View>
 
-          {/* Login Card */}
-          <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[28px] p-6 shadow-sm">
-            <Text className="text-xl font-extrabold text-slate-900 dark:text-slate-100 text-center">
-              Sign In
-            </Text>
+          <Text className="text-2xl font-black text-white tracking-tight">
+            Welcome to PrepTrack
+          </Text>
+          <Text className="text-xs text-indigo-100 mt-1.5 text-center max-w-[260px] leading-4">
+            Exams, assignments, live countdowns & focus sessions in one smart
+            workspace.
+          </Text>
+        </View>
 
-            <Text className="text-xs text-slate-400 dark:text-slate-500 mt-1 mb-6 text-center">
-              Enter your account credentials to continue
-            </Text>
+        <View className="flex-1 px-5 -mt-10 pb-8">
+          {/* Elevated Auth Card */}
+          <View className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[32px] p-6 shadow-sm">
+            <View className="flex-row items-center justify-between mb-5">
+              <View>
+                <Text className="text-xl font-black text-slate-900 dark:text-slate-100">
+                  Sign In
+                </Text>
+                <Text className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                  Continue your study streak
+                </Text>
+              </View>
+              <View className="px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-100 dark:border-indigo-900">
+                <Text className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  Student
+                </Text>
+              </View>
+            </View>
 
             {/* Inline Error Banner */}
             {errorMessage ? (
@@ -195,22 +196,24 @@ const LoginScreen = () => {
 
             {/* Email */}
             <View className="mb-4">
-              <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+              <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                 Email Address
               </Text>
 
               <View className={inputStyle("email")}>
-                <MaterialIcons
-                  name="mail-outline"
-                  size={20}
-                  color={
-                    focusedField === "email"
-                      ? isDark
-                        ? "#818cf8"
-                        : "#4f46e5"
-                      : placeholderColor
-                  }
-                />
+                <View className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+                  <MaterialIcons
+                    name="mail-outline"
+                    size={16}
+                    color={
+                      focusedField === "email"
+                        ? isDark
+                          ? "#818cf8"
+                          : "#4f46e5"
+                        : placeholderColor
+                    }
+                  />
+                </View>
 
                 <TextInput
                   value={email}
@@ -220,7 +223,7 @@ const LoginScreen = () => {
                     setEmail(val)
                     if (errorMessage) setErrorMessage("")
                   }}
-                  placeholder="Enter your email address"
+                  placeholder="name@university.edu"
                   placeholderTextColor={placeholderColor}
                   autoCapitalize="none"
                   keyboardType="email-address"
@@ -233,22 +236,24 @@ const LoginScreen = () => {
 
             {/* Password */}
             <View className="mb-2">
-              <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+              <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                 Password
               </Text>
 
               <View className={inputStyle("password")}>
-                <MaterialIcons
-                  name="lock-outline"
-                  size={20}
-                  color={
-                    focusedField === "password"
-                      ? isDark
-                        ? "#818cf8"
-                        : "#4f46e5"
-                      : placeholderColor
-                  }
-                />
+                <View className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+                  <MaterialIcons
+                    name="lock-outline"
+                    size={16}
+                    color={
+                      focusedField === "password"
+                        ? isDark
+                          ? "#818cf8"
+                          : "#4f46e5"
+                        : placeholderColor
+                    }
+                  />
+                </View>
 
                 <TextInput
                   value={password}
@@ -258,7 +263,7 @@ const LoginScreen = () => {
                     setPassword(val)
                     if (errorMessage) setErrorMessage("")
                   }}
-                  placeholder="Enter your password"
+                  placeholder="••••••••"
                   placeholderTextColor={placeholderColor}
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
@@ -297,10 +302,11 @@ const LoginScreen = () => {
               activeOpacity={0.85}
               disabled={isLoading}
               onPress={handleLogin}
-              className={`rounded-2xl py-4 items-center justify-center flex-row ${isLoading ? "bg-indigo-400" : "bg-indigo-600"
-                }`}
+              className={`rounded-2xl py-4 items-center justify-center flex-row ${
+                isLoading ? "bg-indigo-400" : "bg-indigo-600"
+              }`}
             >
-              <Text className="text-white text-sm font-bold mr-2">
+              <Text className="text-white text-sm font-extrabold mr-2">
                 Sign In
               </Text>
               <MaterialIcons name="arrow-forward" size={18} color="white" />
@@ -320,7 +326,7 @@ const LoginScreen = () => {
               activeOpacity={0.85}
               disabled={isLoading}
               onPress={handleGoogleLogin}
-              className="rounded-2xl py-3.5 items-center justify-center flex-row bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              className="rounded-2xl py-3.5 items-center justify-center flex-row bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
             >
               <Image
                 source={require("../../../assets/images/google-logo.png")}
@@ -331,6 +337,14 @@ const LoginScreen = () => {
                 Continue with Google
               </Text>
             </TouchableOpacity>
+
+            {/* Security Note */}
+            <View className="flex-row justify-center items-center mt-5">
+              <MaterialIcons name="verified-user" size={14} color="#10b981" />
+              <Text className="text-[11px] text-slate-400 dark:text-slate-500 ml-1.5">
+                Secured with Firebase Authentication
+              </Text>
+            </View>
           </View>
 
           {/* Footer */}
@@ -349,8 +363,8 @@ const LoginScreen = () => {
             </TouchableOpacity>
           </View>
 
-          <Text className="text-center text-xs text-slate-400 dark:text-slate-600 mt-6">
-            © 2026 PrepTrack. All rights reserved.
+          <Text className="text-center text-xs text-slate-400 dark:text-slate-600 mt-5">
+            © 2026 PrepTrack • Smart Study Companion
           </Text>
         </View>
       </ScrollView>
@@ -366,7 +380,7 @@ const LoginScreen = () => {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           className="flex-1 justify-center bg-slate-950/60 px-6"
         >
-          <View className="bg-white dark:bg-slate-900 rounded-[28px] p-6 border border-slate-100 dark:border-slate-800">
+          <View className="bg-white dark:bg-[#0F1629] rounded-[28px] p-6 border border-slate-100 dark:border-slate-800">
             <View className="flex-row items-center justify-between mb-2">
               <View className="flex-row items-center gap-x-2.5">
                 <View className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">

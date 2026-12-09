@@ -458,8 +458,20 @@ const DeadlinesScreen = () => {
           ? "text-amber-700 dark:text-amber-300"
           : "text-indigo-700 dark:text-indigo-300"
 
+    const statusBorderClass = item.isCompleted
+      ? "border-l-emerald-500"
+      : cd.isOverdue
+        ? "border-l-rose-500"
+        : cd.isUrgent
+          ? "border-l-amber-500"
+          : item.type === "exam"
+            ? "border-l-purple-500"
+            : "border-l-indigo-500"
+
     return (
-      <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[24px] p-5 mb-4 shadow-sm">
+      <View
+        className={`bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 border-l-4 ${statusBorderClass} rounded-[28px] p-5 mb-4`}
+      >
         {/* Top Badges */}
         <View className="flex-row items-center justify-between gap-x-2 mb-3">
           <View className="flex-row items-center gap-x-1.5 flex-1 flex-wrap">
@@ -549,14 +561,14 @@ const DeadlinesScreen = () => {
         ) : null}
 
         {/* Footer Actions */}
-        <View className="flex-row items-center justify-between mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <View className="flex-row items-center justify-between mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800">
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={() => setExpandedId(isExpanded ? null : item.id)}
-            className="flex-row items-center gap-x-1.5 py-1"
+            className="flex-row items-center gap-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70"
           >
-            <MaterialIcons name="checklist" size={18} color={accentColor} />
-            <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            <MaterialIcons name="checklist" size={17} color={accentColor} />
+            <Text className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
               Checklist ({doneTasks}/{totalTasks})
             </Text>
             <MaterialIcons
@@ -566,38 +578,38 @@ const DeadlinesScreen = () => {
             />
           </TouchableOpacity>
 
-          <View className="flex-row items-center gap-x-4">
+          <View className="flex-row items-center gap-x-2">
             <TouchableOpacity
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={() => handleNotifyDeadline(item)}
-              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+              className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center"
             >
               <MaterialIcons
                 name="notifications-active"
-                size={19}
+                size={18}
                 color={accentColor}
               />
             </TouchableOpacity>
             <TouchableOpacity
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={() => openEditModal(item)}
-              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+              className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
             >
-              <MaterialIcons name="edit" size={19} color={placeholderColor} />
+              <MaterialIcons name="edit" size={18} color={placeholderColor} />
             </TouchableOpacity>
             <TouchableOpacity
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={() => handleDelete(item)}
-              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+              className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 items-center justify-center"
             >
-              <MaterialIcons name="delete-outline" size={20} color="#f43f5e" />
+              <MaterialIcons name="delete-outline" size={19} color="#f43f5e" />
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Expandable Study Checklist */}
         {isExpanded && (
-          <View className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <View className="mt-3.5 bg-[#F4F5FA] dark:bg-[#070B19]/70 border border-indigo-100/70 dark:border-slate-800 rounded-2xl p-3.5">
             {item.checklist.length === 0 ? (
               <Text className="text-xs text-slate-400 dark:text-slate-500 mb-2">
                 No study steps yet. Break this down into small tasks below.
@@ -654,14 +666,14 @@ const DeadlinesScreen = () => {
                 returnKeyType="done"
                 placeholder="Add study step..."
                 placeholderTextColor={placeholderColor}
-                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100"
+                className="flex-1 bg-white dark:bg-[#0F1629] border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100"
               />
               <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={() => handleAddChecklistItem(item)}
-                className="bg-indigo-600 px-3.5 py-2 rounded-xl"
+                className="bg-indigo-600 px-3.5 py-2.5 rounded-xl"
               >
-                <Text className="text-white text-xs font-bold">Add</Text>
+                <Text className="text-white text-xs font-extrabold">Add</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -671,14 +683,14 @@ const DeadlinesScreen = () => {
   }
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-[#F4F5FA] dark:bg-[#070B19]">
       {/* Header */}
-      <View className="px-6 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex-row items-center justify-between">
+      <View className="px-6 pt-5 pb-4 bg-white dark:bg-[#0F1629] border-b border-indigo-100/70 dark:border-slate-800 flex-row items-center justify-between">
         <View>
-          <Text className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <Text className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             PrepTrack Planner
           </Text>
-          <Text className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-0.5">
+          <Text className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 mt-0.5">
             Deadlines
           </Text>
         </View>
@@ -688,12 +700,12 @@ const DeadlinesScreen = () => {
           className="bg-indigo-600 px-4 py-2.5 rounded-2xl flex-row items-center gap-x-1.5"
         >
           <MaterialIcons name="add" size={18} color="#ffffff" />
-          <Text className="text-white text-xs font-bold">New Deadline</Text>
+          <Text className="text-white text-xs font-extrabold">New Deadline</Text>
         </TouchableOpacity>
       </View>
 
       {/* Pinned Search & Filter Section */}
-      <View className="px-6 pt-4 pb-2 bg-slate-50 dark:bg-slate-950">
+      <View className="px-6 pt-4 pb-2 bg-[#F4F5FA] dark:bg-[#070B19]">
         {syncError ? (
           <View className="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 rounded-2xl p-3.5 mb-3 flex-row items-center">
             <MaterialIcons name="error-outline" size={18} color="#e11d48" />
@@ -704,14 +716,16 @@ const DeadlinesScreen = () => {
         ) : null}
 
         {/* Search Input */}
-        <View className="flex-row items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 mb-3">
-          <MaterialIcons name="search" size={19} color={placeholderColor} />
+        <View className="flex-row items-center bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[22px] px-3 py-2 mb-3">
+          <View className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+            <MaterialIcons name="search" size={18} color={accentColor} />
+          </View>
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="Search by title or module..."
             placeholderTextColor={placeholderColor}
-            className="flex-1 ml-2 text-xs text-slate-800 dark:text-slate-100 py-1"
+            className="flex-1 ml-2.5 text-xs font-medium text-slate-800 dark:text-slate-100 py-1.5"
           />
           {searchQuery ? (
             <TouchableOpacity
@@ -754,8 +768,8 @@ const DeadlinesScreen = () => {
                 activeOpacity={0.8}
                 onPress={() => setActiveFilter(tab.key)}
                 className={`px-3.5 py-2 rounded-full border flex-row items-center gap-x-1.5 ${active
-                    ? "bg-slate-900 dark:bg-indigo-600 border-slate-900 dark:border-indigo-600"
-                    : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                    ? "bg-indigo-600 border-indigo-600"
+                    : "bg-white dark:bg-[#0F1629] border-indigo-100/80 dark:border-slate-800"
                   }`}
               >
                 <Text
@@ -804,7 +818,7 @@ const DeadlinesScreen = () => {
           />
         }
         ListEmptyComponent={
-          <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[28px] p-8 items-center mt-2">
+          <View className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[32px] p-8 items-center mt-2">
             <View className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center mb-3">
               <MaterialIcons name="event-note" size={28} color={accentColor} />
             </View>
@@ -843,8 +857,9 @@ const DeadlinesScreen = () => {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           className="flex-1 justify-end bg-slate-950/60"
         >
-          <View className="bg-white dark:bg-slate-900 rounded-t-[28px] max-h-[90%] border-t border-slate-100 dark:border-slate-800">
-            <View className="flex-row items-center justify-between px-6 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <View className="bg-white dark:bg-[#0F1629] rounded-t-[32px] max-h-[90%] border-t border-indigo-100 dark:border-slate-800">
+            <View className="w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 self-center mt-3" />
+            <View className="flex-row items-center justify-between px-6 pt-4 pb-3 border-b border-slate-100 dark:border-slate-800">
               <Text className="text-lg font-black text-slate-900 dark:text-slate-100">
                 {editingItem ? "Edit Deadline" : "New Exam / Assignment"}
               </Text>
@@ -947,7 +962,7 @@ const DeadlinesScreen = () => {
                 }}
                 placeholder="e.g. AMD Final Coursework"
                 placeholderTextColor={placeholderColor}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-3.5"
+                className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-3.5"
               />
 
               {/* Subject */}
@@ -962,7 +977,7 @@ const DeadlinesScreen = () => {
                 }}
                 placeholder="e.g. Advanced Mobile Development"
                 placeholderTextColor={placeholderColor}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-3.5"
+                className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-3.5"
               />
 
               {/* Due Date & Time */}
@@ -971,7 +986,7 @@ const DeadlinesScreen = () => {
                   <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                     Due Date
                   </Text>
-                  <View className="flex-row items-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5">
+                  <View className="flex-row items-center bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5">
                     <TextInput
                       value={dateInput}
                       onChangeText={(val) => {
@@ -1008,7 +1023,7 @@ const DeadlinesScreen = () => {
                     }}
                     placeholder="23:59"
                     placeholderTextColor={placeholderColor}
-                    className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100"
+                    className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100"
                   />
                 </View>
               </View>
@@ -1080,7 +1095,7 @@ const DeadlinesScreen = () => {
                 onChangeText={setNotes}
                 placeholder="e.g. Hall B2 • Submit PDF on LMS"
                 placeholderTextColor={placeholderColor}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-5"
+                className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 mb-5"
               />
 
               <TouchableOpacity
@@ -1088,7 +1103,7 @@ const DeadlinesScreen = () => {
                 onPress={handleSaveDeadline}
                 className="bg-indigo-600 rounded-2xl py-4 items-center"
               >
-                <Text className="text-white text-sm font-bold">
+                <Text className="text-white text-sm font-extrabold">
                   {editingItem ? "Update Deadline" : "Save Deadline"}
                 </Text>
               </TouchableOpacity>

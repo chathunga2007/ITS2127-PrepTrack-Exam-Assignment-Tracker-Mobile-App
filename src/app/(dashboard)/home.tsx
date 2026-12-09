@@ -276,16 +276,19 @@ const HomeScreen = () => {
   const accentColor = isDark ? "#818cf8" : "#4f46e5"
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-[#F4F5FA] dark:bg-[#070B19]">
       {/* Top Header */}
-      <View className="px-6 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex-row items-center justify-between">
+      <View className="px-6 pt-5 pb-4 bg-white dark:bg-[#0F1629] border-b border-indigo-100/70 dark:border-slate-800 flex-row items-center justify-between">
         <View className="flex-1 pr-3">
-          <Text className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            PrepTrack • {getTimeGreeting(nowMs)}
-          </Text>
+          <View className="flex-row items-center gap-x-1.5">
+            <View className="w-2 h-2 rounded-full bg-emerald-500" />
+            <Text className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+              PrepTrack • {getTimeGreeting(nowMs)}
+            </Text>
+          </View>
           <Text
             numberOfLines={1}
-            className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-0.5"
+            className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 mt-0.5"
           >
             Hi, {firstName}
           </Text>
@@ -294,7 +297,7 @@ const HomeScreen = () => {
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={handleOpenNotifications}
-          className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-100 dark:border-indigo-900 items-center justify-center relative"
+          className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-100 dark:border-indigo-900/70 items-center justify-center relative"
         >
           <MaterialIcons
             name="notifications-none"
@@ -302,7 +305,7 @@ const HomeScreen = () => {
             color={accentColor}
           />
           {unreadCount > 0 ? (
-            <View className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 items-center justify-center border-2 border-white dark:border-slate-900">
+            <View className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 items-center justify-center border-2 border-white dark:border-[#0F1629]">
               <Text className="text-[9px] font-black text-white">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </Text>
@@ -342,11 +345,11 @@ const HomeScreen = () => {
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={() => goToDeadlines()}
-          className={`rounded-3xl p-4 mb-5 flex-row items-center justify-between gap-x-3 border ${stats.overdueCount > 0
-              ? "bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-900"
+          className={`rounded-[24px] p-4 mb-5 flex-row items-center justify-between gap-x-3 border border-l-4 ${stats.overdueCount > 0
+              ? "bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-900 border-l-rose-500"
               : stats.urgentCount > 0
-                ? "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900"
-                : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900"
+                ? "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900 border-l-amber-500"
+                : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-900 border-l-emerald-500"
             }`}
         >
           <View
@@ -425,12 +428,14 @@ const HomeScreen = () => {
         </TouchableOpacity>
 
         {/* Nearest Deadline Hero Countdown Card */}
-        <View className="bg-indigo-600 rounded-[28px] p-5 mb-5 shadow-sm">
+        <View className="bg-indigo-600 dark:bg-indigo-700 rounded-[32px] p-5 mb-5 overflow-hidden relative">
+          <View className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/10" />
+          <View className="absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-indigo-400/20" />
           <View className="flex-row items-center justify-between mb-3">
-            <View className="px-3 py-1 rounded-full bg-white/15 flex-shrink mr-2">
+            <View className="px-3 py-1.5 rounded-full bg-white/15 border border-white/10 flex-shrink mr-2">
               <Text
                 numberOfLines={1}
-                className="text-white text-[11px] font-bold uppercase"
+                className="text-white text-[11px] font-extrabold uppercase tracking-wider"
               >
                 {nearestDeadline
                   ? `Next ${nearestDeadline.type} • ${nearestDeadline.subject}`
@@ -439,8 +444,8 @@ const HomeScreen = () => {
             </View>
 
             {nearestDeadline ? (
-              <View className="px-2.5 py-1 rounded-full bg-white/20">
-                <Text className="text-white text-[10px] font-extrabold uppercase">
+              <View className="px-2.5 py-1 rounded-full bg-white/20 border border-white/15">
+                <Text className="text-white text-[10px] font-extrabold uppercase tracking-wide">
                   {PRIORITY_STYLES[nearestDeadline.priority].label} Priority
                 </Text>
               </View>
@@ -449,10 +454,10 @@ const HomeScreen = () => {
 
           {nearestDeadline && nearestCountdown ? (
             <>
-              <Text className="text-white text-xl font-black leading-7">
+              <Text className="text-white text-xl font-black leading-7 tracking-tight">
                 {nearestDeadline.title}
               </Text>
-              <Text className="text-indigo-200 text-xs mt-1">
+              <Text className="text-indigo-200 text-xs font-medium mt-1">
                 Due {formatDisplayDateTime(nearestDeadline.dueDate)}
               </Text>
 
@@ -477,12 +482,12 @@ const HomeScreen = () => {
                   ].map((slot) => (
                     <View
                       key={slot.unit}
-                      className="flex-1 bg-white/15 border border-white/15 rounded-2xl py-2.5 items-center"
+                      className="flex-1 bg-white/15 border border-white/20 rounded-2xl py-3 items-center"
                     >
-                      <Text className="text-white text-lg font-black">
+                      <Text className="text-white text-xl font-black">
                         {slot.value}
                       </Text>
-                      <Text className="text-indigo-200 text-[10px] font-bold mt-0.5">
+                      <Text className="text-indigo-200 text-[10px] font-extrabold tracking-widest mt-0.5">
                         {slot.unit}
                       </Text>
                     </View>
@@ -492,8 +497,8 @@ const HomeScreen = () => {
 
               {/* Nearest Deadline Checklist Progress */}
               {nearestTotalSteps > 0 ? (
-                <View className="mt-4 bg-white/10 rounded-2xl p-3">
-                  <View className="flex-row items-center justify-between mb-1.5">
+                <View className="mt-4 bg-white/15 border border-white/15 rounded-2xl p-3.5">
+                  <View className="flex-row items-center justify-between mb-2">
                     <Text className="text-indigo-100 text-[11px] font-bold">
                       Study Checklist Progress
                     </Text>
@@ -513,7 +518,7 @@ const HomeScreen = () => {
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => goToDeadlines()}
-                className="mt-4 bg-white rounded-2xl py-3 items-center flex-row justify-center gap-x-1.5"
+                className="mt-4 bg-white rounded-2xl py-3.5 items-center flex-row justify-center gap-x-1.5"
               >
                 <Text className="text-indigo-600 text-xs font-extrabold">
                   Manage Checklist & Details
@@ -530,7 +535,7 @@ const HomeScreen = () => {
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={() => goToDeadlines("exam")}
-                className="bg-white rounded-2xl py-3 items-center flex-row justify-center gap-x-1.5"
+                className="bg-white rounded-2xl py-3.5 items-center flex-row justify-center gap-x-1.5"
               >
                 <MaterialIcons name="add" size={17} color="#4f46e5" />
                 <Text className="text-indigo-600 text-xs font-extrabold">
@@ -542,23 +547,23 @@ const HomeScreen = () => {
         </View>
 
         {/* Quick Actions */}
-        <Text className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+        <Text className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">
           Quick Actions
         </Text>
         <View className="flex-row gap-x-2.5 mb-5">
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={() => goToDeadlines("exam")}
-            className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 items-center"
+            className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-3.5 items-center"
           >
-            <View className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/70 items-center justify-center mb-1.5">
+            <View className="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-950/70 items-center justify-center mb-2">
               <MaterialIcons
                 name="school"
-                size={19}
+                size={20}
                 color={isDark ? "#c084fc" : "#7e22ce"}
               />
             </View>
-            <Text className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
               + New Exam
             </Text>
           </TouchableOpacity>
@@ -566,16 +571,16 @@ const HomeScreen = () => {
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={() => goToDeadlines("assignment")}
-            className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 items-center"
+            className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-3.5 items-center"
           >
-            <View className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/70 items-center justify-center mb-1.5">
+            <View className="w-10 h-10 rounded-2xl bg-sky-50 dark:bg-sky-950/70 items-center justify-center mb-2">
               <MaterialIcons
                 name="assignment"
-                size={19}
+                size={20}
                 color={isDark ? "#38bdf8" : "#0369a1"}
               />
             </View>
-            <Text className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
               + Assignment
             </Text>
           </TouchableOpacity>
@@ -583,12 +588,12 @@ const HomeScreen = () => {
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={() => goToDeadlines()}
-            className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3.5 items-center"
+            className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-3.5 items-center"
           >
-            <View className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center mb-1.5">
-              <MaterialIcons name="checklist" size={19} color={accentColor} />
+            <View className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center mb-2">
+              <MaterialIcons name="checklist" size={20} color={accentColor} />
             </View>
-            <Text className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
               All Items
             </Text>
           </TouchableOpacity>
@@ -596,41 +601,53 @@ const HomeScreen = () => {
 
         {/* Summary Stats */}
         <View className="flex-row gap-x-3 mb-4">
-          <View className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
-            <Text className="text-slate-500 dark:text-slate-400 text-xs font-semibold">
-              Pending Deadlines
-            </Text>
-            <Text className="text-slate-900 dark:text-slate-100 text-2xl font-black mt-1">
+          <View className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[28px] p-4">
+            <View className="flex-row items-center justify-between">
+              <Text className="text-slate-500 dark:text-slate-400 text-xs font-bold">
+                Pending
+              </Text>
+              <View className="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+                <MaterialIcons name="hourglass-top" size={15} color={accentColor} />
+              </View>
+            </View>
+            <Text className="text-slate-900 dark:text-slate-100 text-3xl font-black mt-1.5">
               {stats.pending}
             </Text>
-            <Text className="text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold mt-1">
+            <Text className="text-indigo-600 dark:text-indigo-400 text-[11px] font-bold mt-1">
               {stats.exams} exams • {stats.assignments} assignments
             </Text>
           </View>
 
-          <View className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
-            <Text className="text-slate-500 dark:text-slate-400 text-xs font-semibold">
-              Completed
-            </Text>
-            <Text className="text-emerald-600 dark:text-emerald-400 text-2xl font-black mt-1">
+          <View className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[28px] p-4">
+            <View className="flex-row items-center justify-between">
+              <Text className="text-slate-500 dark:text-slate-400 text-xs font-bold">
+                Completed
+              </Text>
+              <View className="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 items-center justify-center">
+                <MaterialIcons name="verified" size={15} color="#10b981" />
+              </View>
+            </View>
+            <Text className="text-emerald-600 dark:text-emerald-400 text-3xl font-black mt-1.5">
               {stats.completed}
             </Text>
-            <Text className="text-slate-500 dark:text-slate-400 text-[11px] font-semibold mt-1">
+            <Text className="text-slate-500 dark:text-slate-400 text-[11px] font-bold mt-1">
               of {stats.total} total items
             </Text>
           </View>
         </View>
 
         {/* Overall Checklist Summary */}
-        <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 mb-4">
-          <View className="flex-row items-center justify-between mb-2">
+        <View className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[28px] p-4 mb-4">
+          <View className="flex-row items-center justify-between mb-2.5">
             <View className="flex-row items-center gap-x-2">
-              <MaterialIcons name="task-alt" size={18} color={accentColor} />
+              <View className="w-7 h-7 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+                <MaterialIcons name="task-alt" size={16} color={accentColor} />
+              </View>
               <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
                 Overall Study Checklist
               </Text>
             </View>
-            <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            <Text className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
               {stats.totalSteps > 0
                 ? `${stats.doneSteps}/${stats.totalSteps} steps (${stats.checklistPercent}%)`
                 : "No steps yet"}
@@ -639,7 +656,7 @@ const HomeScreen = () => {
           <View className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <View
               style={{ width: `${stats.checklistPercent}%` }}
-              className="h-full bg-indigo-600 rounded-full"
+              className="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full"
             />
           </View>
         </View>
@@ -648,17 +665,17 @@ const HomeScreen = () => {
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={() => router.push("/(dashboard)/focus")}
-          className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 mb-6 flex-row items-center justify-between"
+          className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 border-l-4 border-l-indigo-500 rounded-[28px] p-4 mb-6 flex-row items-center justify-between"
         >
           <View className="flex-row items-center gap-x-3 flex-1 pr-2">
-            <View className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
-              <MaterialIcons name="timer" size={20} color={accentColor} />
+            <View className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+              <MaterialIcons name="timer" size={22} color={accentColor} />
             </View>
-            <View>
-              <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
+            <View className="flex-1">
+              <Text className="text-xs font-extrabold text-slate-900 dark:text-slate-100">
                 Today&apos;s Study Focus
               </Text>
-              <Text className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <Text className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                 {focusStats.todayMinutes > 0
                   ? `${focusStats.todayMinutes} mins across ${focusStats.todaySessions} session${
                       focusStats.todaySessions === 1 ? "" : "s"
@@ -667,21 +684,23 @@ const HomeScreen = () => {
               </Text>
             </View>
           </View>
-          <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-            Start →
-          </Text>
+          <View className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/80">
+            <Text className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+              Start →
+            </Text>
+          </View>
         </TouchableOpacity>
 
         {/* Upcoming Deadlines Preview */}
-        <View className="flex-row items-center justify-between mb-3">
-          <Text className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+        <View className="flex-row items-center justify-between mb-3 px-1">
+          <Text className="text-sm font-black text-slate-900 dark:text-slate-100">
             Upcoming Queue
           </Text>
           <TouchableOpacity
             activeOpacity={0.75}
             onPress={() => goToDeadlines()}
           >
-            <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            <Text className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
               View All ({upcomingDeadlines.length}) →
             </Text>
           </TouchableOpacity>
@@ -698,7 +717,13 @@ const HomeScreen = () => {
                 key={item.id}
                 activeOpacity={0.8}
                 onPress={() => goToDeadlines()}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 mb-3"
+                className={`bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 border-l-4 rounded-[24px] p-4 mb-3 ${
+                  cd.isOverdue
+                    ? "border-l-rose-500"
+                    : cd.isUrgent
+                      ? "border-l-amber-500"
+                      : "border-l-indigo-500"
+                }`}
               >
                 <View className="flex-row items-center justify-between gap-x-2">
                   <View className="flex-1 pr-2">
@@ -753,16 +778,18 @@ const HomeScreen = () => {
           <TouchableOpacity
             activeOpacity={0.85}
             onPress={() => goToDeadlines()}
-            className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 flex-row items-center justify-between"
+            className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-4 flex-row items-center justify-between"
           >
             <Text className="text-xs font-semibold text-slate-600 dark:text-slate-300 flex-1 pr-3">
               {upcomingDeadlines.length === 1
                 ? "You have 1 upcoming deadline highlighted above. Tap to manage its checklist."
                 : "Manage all exams, assignments, and checklists in Deadlines."}
             </Text>
-            <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-              Open →
-            </Text>
+            <View className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/80">
+              <Text className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+                Open →
+              </Text>
+            </View>
           </TouchableOpacity>
         )}
       </ScrollView>
@@ -775,8 +802,9 @@ const HomeScreen = () => {
         onRequestClose={() => setNotificationsVisible(false)}
       >
         <View className="flex-1 justify-end bg-slate-950/60">
-          <View className="bg-white dark:bg-slate-900 rounded-t-[28px] max-h-[82%] pb-6 border-t border-slate-100 dark:border-slate-800">
-            <View className="flex-row items-center justify-between px-6 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <View className="bg-white dark:bg-[#0F1629] rounded-t-[32px] max-h-[82%] pb-6 border-t border-indigo-100 dark:border-slate-800">
+            <View className="w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 self-center mt-3" />
+            <View className="flex-row items-center justify-between px-6 pt-4 pb-3 border-b border-slate-100 dark:border-slate-800">
               <View className="flex-row items-center gap-x-2">
                 <MaterialIcons
                   name="notifications"

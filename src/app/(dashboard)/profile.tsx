@@ -391,13 +391,13 @@ const ProfileScreen = () => {
   const mutedIcon = isDark ? "#94a3b8" : "#64748b"
 
   return (
-    <View className="flex-1 bg-slate-50 dark:bg-slate-950">
+    <View className="flex-1 bg-[#F4F5FA] dark:bg-[#070B19]">
       {/* Header */}
-      <View className="px-6 pt-5 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800">
-        <Text className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+      <View className="px-6 pt-5 pb-4 bg-white dark:bg-[#0F1629] border-b border-indigo-100/70 dark:border-slate-800">
+        <Text className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
           PrepTrack Account
         </Text>
-        <Text className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-0.5">
+        <Text className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 mt-0.5">
           Profile
         </Text>
       </View>
@@ -407,29 +407,36 @@ const ProfileScreen = () => {
         contentContainerStyle={{ paddingTop: 20, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* User Identity Card */}
-        <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[28px] p-6 items-center mb-5 shadow-sm">
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={handleAvatarPress}
-            className="relative mb-3.5"
-          >
-            {avatarUri ? (
-              <Image
-                source={{ uri: avatarUri }}
-                className="w-24 h-24 rounded-full border-2 border-indigo-100 dark:border-indigo-900"
-              />
-            ) : (
-              <View className="w-24 h-24 rounded-full bg-indigo-600 items-center justify-center">
-                <Text className="text-white text-2xl font-black">
-                  {initials}
-                </Text>
+        {/* User Identity Hero Card */}
+        <View className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[32px] overflow-hidden mb-5">
+          {/* Decorative Indigo Cover Banner */}
+          <View className="h-24 bg-indigo-600 dark:bg-indigo-700 relative overflow-hidden">
+            <View className="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/15" />
+            <View className="absolute -bottom-10 -left-6 w-24 h-24 rounded-full bg-indigo-400/25" />
+          </View>
+
+          <View className="px-6 pb-6 items-center">
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={handleAvatarPress}
+              className="relative -mt-12 mb-3.5"
+            >
+              {avatarUri ? (
+                <Image
+                  source={{ uri: avatarUri }}
+                  className="w-24 h-24 rounded-full border-4 border-white dark:border-[#0F1629]"
+                />
+              ) : (
+                <View className="w-24 h-24 rounded-full bg-indigo-600 border-4 border-white dark:border-[#0F1629] items-center justify-center">
+                  <Text className="text-white text-2xl font-black">
+                    {initials}
+                  </Text>
+                </View>
+              )}
+              <View className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-slate-900 dark:bg-indigo-600 border-2 border-white dark:border-[#0F1629] items-center justify-center">
+                <MaterialIcons name="photo-camera" size={15} color="#ffffff" />
               </View>
-            )}
-            <View className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-slate-900 dark:bg-indigo-600 border-2 border-white dark:border-slate-900 items-center justify-center">
-              <MaterialIcons name="photo-camera" size={15} color="#ffffff" />
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
 
           <View className="flex-row items-center gap-x-2">
             <Text className="text-xl font-black text-slate-900 dark:text-slate-100">
@@ -500,12 +507,13 @@ const ProfileScreen = () => {
               </Text>
             </View>
           </View>
+          </View>
         </View>
 
         {/* Academic Breakdown */}
         <View className="flex-row gap-x-3 mb-5">
-          <View className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 flex-row items-center gap-x-3">
-            <View className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/70 items-center justify-center">
+          <View className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-4 flex-row items-center gap-x-3">
+            <View className="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-950/70 items-center justify-center">
               <MaterialIcons
                 name="school"
                 size={20}
@@ -522,8 +530,8 @@ const ProfileScreen = () => {
             </View>
           </View>
 
-          <View className="flex-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 flex-row items-center gap-x-3">
-            <View className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 items-center justify-center">
+          <View className="flex-1 bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[24px] p-4 flex-row items-center gap-x-3">
+            <View className="w-10 h-10 rounded-2xl bg-sky-50 dark:bg-sky-950/70 items-center justify-center">
               <MaterialIcons
                 name="assignment"
                 size={20}
@@ -542,11 +550,11 @@ const ProfileScreen = () => {
         </View>
 
         {/* Settings & Account Actions */}
-        <Text className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+        <Text className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2.5 ml-1">
           Preferences & Account
         </Text>
 
-        <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[24px] overflow-hidden mb-5">
+        <View className="bg-white dark:bg-[#0F1629] border border-indigo-100/80 dark:border-slate-800 rounded-[28px] overflow-hidden mb-5">
           {/* Appearance / Theme Mode Selector */}
           <View className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800">
             <View className="flex-row items-center gap-x-3 mb-3">
@@ -567,7 +575,7 @@ const ProfileScreen = () => {
               </View>
             </View>
 
-            <View className="flex-row gap-x-2">
+            <View className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-1 flex-row gap-x-1.5">
               {(
                 [
                   { key: "system", label: "Auto", icon: "brightness-auto" },
@@ -581,9 +589,9 @@ const ProfileScreen = () => {
                     key={opt.key}
                     activeOpacity={0.8}
                     onPress={() => setThemeMode(opt.key as ThemeMode)}
-                    className={`flex-1 py-2 rounded-xl border flex-row items-center justify-center gap-x-1.5 ${active
-                        ? "bg-indigo-600 border-indigo-600"
-                        : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700"
+                    className={`flex-1 py-2 rounded-xl flex-row items-center justify-center gap-x-1.5 ${active
+                        ? "bg-indigo-600"
+                        : "bg-transparent"
                       }`}
                   >
                     <MaterialIcons
@@ -733,7 +741,7 @@ const ProfileScreen = () => {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           className="flex-1 justify-center bg-slate-950/60 px-6"
         >
-          <View className="bg-white dark:bg-slate-900 rounded-[28px] p-6 border border-slate-100 dark:border-slate-800">
+          <View className="bg-white dark:bg-[#0F1629] rounded-[32px] p-6 border border-indigo-100 dark:border-slate-800">
             <Text className="text-lg font-black text-slate-900 dark:text-slate-100">
               Update Display Name
             </Text>
@@ -761,7 +769,7 @@ const ProfileScreen = () => {
               autoCapitalize="words"
               returnKeyType="done"
               onSubmitEditing={handleSaveName}
-              className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 mb-5"
+              className="bg-[#F4F5FA] dark:bg-[#070B19]/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 mb-5"
             />
 
             <View className="flex-row gap-x-3">
