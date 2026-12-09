@@ -5,6 +5,10 @@ import {
   subscribeToUserDeadlines,
 } from "@/services/deadline.service"
 import {
+  getFocusSessions,
+  getTodayFocusStats,
+} from "@/services/focus.service"
+import {
   AppNotificationItem,
   checkAndSendAutoDeadlineAlerts,
   clearNotificationHistory,
@@ -21,7 +25,7 @@ import {
 import { getFriendlyErrorMessage } from "@/utils/error"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
 import * as Notifications from "expo-notifications"
-import { useRouter } from "expo-router"
+import { useFocusEffect, useRouter } from "expo-router"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Modal,
@@ -66,7 +70,23 @@ const HomeScreen = () => {
   const [notificationHistory, setNotificationHistory] = useState<
     AppNotificationItem[]
   >([])
+  const [focusStats, setFocusStats] = useState({
+    todayMinutes: 0,
+    todaySessions: 0,
+  })
   const autoCheckedRef = useRef(false)
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!user?.uid) {
+        setFocusStats({ todayMinutes: 0, todaySessions: 0 })
+        return
+      }
+      getFocusSessions(user.uid).then((list) => {
+        setFocusStats(getTodayFocusStats(list))
+      })
+    }, [user?.uid])
+  )
 
   const loadNotificationInbox = useCallback(async () => {
     if (!user?.uid) {
@@ -602,7 +622,7 @@ const HomeScreen = () => {
         </View>
 
         {/* Overall Checklist Summary */}
-        <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 mb-6">
+        <View className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 mb-4">
           <View className="flex-row items-center justify-between mb-2">
             <View className="flex-row items-center gap-x-2">
               <MaterialIcons name="task-alt" size={18} color={accentColor} />
@@ -623,6 +643,34 @@ const HomeScreen = () => {
             />
           </View>
         </View>
+
+        {/* Today's Focus Card */}
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => router.push("/(dashboard)/focus")}
+          className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 mb-6 flex-row items-center justify-between"
+        >
+          <View className="flex-row items-center gap-x-3 flex-1 pr-2">
+            <View className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 items-center justify-center">
+              <MaterialIcons name="timer" size={20} color={accentColor} />
+            </View>
+            <View>
+              <Text className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
+                Today&apos;s Study Focus
+              </Text>
+              <Text className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                {focusStats.todayMinutes > 0
+                  ? `${focusStats.todayMinutes} mins across ${focusStats.todaySessions} session${
+                      focusStats.todaySessions === 1 ? "" : "s"
+                    }`
+                  : "Start a 25m Pomodoro study session"}
+              </Text>
+            </View>
+          </View>
+          <Text className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            Start →
+          </Text>
+        </TouchableOpacity>
 
         {/* Upcoming Deadlines Preview */}
         <View className="flex-row items-center justify-between mb-3">
