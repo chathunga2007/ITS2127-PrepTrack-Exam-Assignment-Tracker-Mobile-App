@@ -45,6 +45,11 @@ PrepTrack helps university and college students stay on top of upcoming exams an
 - Priority levels (`High`, `Medium`, `Low`), optional notes/venue, and interactive calendar date picker
 - Expandable study checklists per deadline with completion progress bars
 
+### Focus Study Timer
+- Pomodoro & Deep Study presets (`25m Focus`, `50m Deep`, `5m Break`)
+- Link study sessions directly to any pending exam or assignment
+- Daily focus minutes counter and recent session history with completion alerts
+
 ### Profile & Personalization
 
 - Profile photo upload from Gallery or Camera (`expo-image-picker`)
@@ -87,6 +92,7 @@ PrepTrack helps university and college students stay on top of upcoming exams an
     │       ├── _layout.tsx        # Protected bottom Tab navigator
     │       ├── home.tsx           # Dashboard, live countdown & notifications
     │       ├── deadlines.tsx      # Deadlines FlatList CRUD & checklists
+    │       ├── focus.tsx          # Pomodoro study timer & session log
     │       └── profile.tsx        # Avatar picker, stats, theme & settings
     ├── components/
     │   └── CalendarPickerModal.tsx
@@ -101,6 +107,7 @@ PrepTrack helps university and college students stay on top of upcoming exams an
     │   ├── auth.service.ts
     │   ├── deadline.service.ts
     │   ├── firebase.ts
+    │   ├── focus.service.ts
     │   └── notification.service.ts
     ├── types/
     │   └── deadline.ts
