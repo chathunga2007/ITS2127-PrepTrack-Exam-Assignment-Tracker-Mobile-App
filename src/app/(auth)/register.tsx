@@ -357,14 +357,6 @@ const RegisterScreen = () => {
               </Text>
               <MaterialIcons name="arrow-forward" size={18} color="white" />
             </TouchableOpacity>
-
-            {/* Security Note */}
-            <View className="flex-row justify-center items-center mt-5">
-              <MaterialIcons name="shield" size={15} color="#10b981" />
-              <Text className="text-xs text-slate-400 dark:text-slate-500 ml-1.5">
-                Your data is privately scoped to your account
-              </Text>
-            </View>
           </View>
 
           {/* Footer */}
